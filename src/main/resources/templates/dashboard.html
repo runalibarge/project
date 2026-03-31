@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - BhashaSetu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --saffron: #FF9933;
+            --green: #138808;
+            --white: #FFFFFF;
+            --navy: #000080;
+            --gold: #FFD700;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            border-bottom: 3px solid var(--saffron);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-text span:first-child {
+            color: var(--saffron);
+        }
+
+        .logo-text span:last-child {
+            color: var(--green);
+        }
+
+        .logo-sub {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--saffron);
+            background: rgba(255, 153, 51, 0.1);
+        }
+
+        .nav-links a.active {
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            color: white;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            color: white !important;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 153, 51, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Welcome Card */
+        .welcome-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border: 3px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, var(--saffron), var(--green)) border-box;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-card h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .welcome-card h1 span {
+            color: var(--saffron);
+        }
+
+        .welcome-card p {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .user-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--saffron);
+            box-shadow: 0 15px 40px rgba(255, 153, 51, 0.2);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 24px;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--saffron);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Recent Activity */
+        .recent-activity {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--saffron);
+        }
+
+        .recent-activity h2 {
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .recent-activity h2 i {
+            color: var(--saffron);
+        }
+
+        .activity-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border-radius: 10px;
+        }
+
+        .activity-item:hover {
+            background: #f8f9fa;
+            transform: translateX(5px);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .activity-info {
+            flex: 1;
+        }
+
+        .activity-text {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .activity-time {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(255, 153, 51, 0.3);
+        }
+
+        .action-btn.secondary {
+            background: white;
+            color: var(--saffron);
+            border: 2px solid var(--saffron);
+        }
+
+        .action-btn.secondary:hover {
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">भा</div>
+            <div>
+                <div class="logo-text">
+                    <span>Bhasha</span><span>Setu</span>
+                </div>
+                <div class="logo-sub">India's Language Bridge</div>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/dashboard" class="active">Dashboard</a>
+            <a href="/vocabulary">Vocabulary</a>
+            <a href="/auth/logout" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="welcome-card">
+            <h1>Welcome back, <span th:text="${session.fullName != null ? session.fullName : session.username}">User</span>! 👋</h1>
+            <p>Continue your language learning journey with BhashaSetu</p>
+            <div class="user-badge">
+                <i class="fas fa-user"></i> 
+                <span th:text="${session.username}">username</span>
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card" onclick="window.location.href='/vocabulary'">
+                <div class="stat-icon"><i class="fas fa-book"></i></div>
+                <div class="stat-number" th:text="${stats?.wordsLearned != null ? stats.wordsLearned : '24'}">24</div>
+                <div class="stat-label">Words Learned</div>
+            </div>
+            <div class="stat-card" onclick="window.location.href='/'">
+                <div class="stat-icon"><i class="fas fa-language"></i></div>
+                <div class="stat-number" th:text="${stats?.translations != null ? stats.translations : '156'}">156</div>
+                <div class="stat-label">Translations</div>
+            </div>
+            <div class="stat-card" onclick="window.location.href='/languages'">
+                <div class="stat-icon"><i class="fas fa-globe"></i></div>
+                <div class="stat-number" th:text="${stats?.languages != null ? stats.languages : '3'}">3</div>
+                <div class="stat-label">Languages</div>
+            </div>
+            <div class="stat-card" onclick="window.location.href='/streak'">
+                <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                <div class="stat-number" th:text="${stats?.streak != null ? stats.streak : '7'}">7</div>
+                <div class="stat-label">Day Streak</div>
+            </div>
+        </div>
+        
+        <div class="recent-activity">
+            <h2><i class="fas fa-history"></i> Recent Activity</h2>
+            <div class="activity-item" onclick="window.location.href='/'">
+                <div class="activity-icon"><i class="fas fa-language"></i></div>
+                <div class="activity-info">
+                    <div class="activity-text">Translated "hello" to Hindi</div>
+                    <div class="activity-time">5 minutes ago</div>
+                </div>
+            </div>
+            <div class="activity-item" onclick="window.location.href='/vocabulary'">
+                <div class="activity-icon"><i class="fas fa-plus-circle"></i></div>
+                <div class="activity-info">
+                    <div class="activity-text">Added "नमस्ते" to vocabulary</div>
+                    <div class="activity-time">2 hours ago</div>
+                </div>
+            </div>
+            <div class="activity-item" onclick="window.location.href='/practice'">
+                <div class="activity-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div class="activity-info">
+                    <div class="activity-text">Practiced 10 words</div>
+                    <div class="activity-time">Yesterday</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="quick-actions">
+            <a href="/" class="action-btn">
+                <i class="fas fa-language"></i> Translate Now
+            </a>
+            <a href="/vocabulary" class="action-btn secondary">
+                <i class="fas fa-book"></i> My Vocabulary
+            </a>
+            <a href="/auth/logout" class="action-btn secondary" onclick="return confirm('Logout from BhashaSetu?')">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        // Logout confirmation
+        document.querySelectorAll('a[href="/auth/logout"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (!confirm('Are you sure you want to logout from BhashaSetu?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

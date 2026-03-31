@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Builder - Indian & Foreign Languages</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Main Card */
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        h3 {
+            color: #555;
+            margin: 20px 0 15px 0;
+            font-size: 1.4em;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input[readonly] {
+            background-color: #f8f9fa;
+            cursor: default;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Language Groups */
+        .language-group {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .language-group h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .language-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .language-option {
+            padding: 8px 12px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .language-option:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .language-option input[type="radio"] {
+            display: none;
+        }
+
+        .language-option input[type="radio"]:checked + label {
+            background: #667eea;
+            color: white;
+        }
+
+        .flag {
+            font-size: 1.2em;
+        }
+
+        /* Button Styles */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(72, 187, 120, 0.4);
+        }
+
+        .btn-secondary {
+            background: #a0aec0;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #718096;
+        }
+
+        /* Status Message */
+        #statusMessage {
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: 500;
+            display: none;
+        }
+
+        .status-success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .status-error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #fc8181;
+        }
+
+        .status-info {
+            background: #bee3f8;
+            color: #2c5282;
+            border: 1px solid #90cdf4;
+        }
+
+        /* Vocabulary Grid */
+        .vocabulary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .vocab-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-left: 5px solid #667eea;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .vocab-word {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .vocab-translation {
+            font-size: 1.3em;
+            color: #4a5568;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .vocab-language {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .vocab-mastery {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .mastery-bar {
+            flex: 1;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .mastery-progress {
+            height: 100%;
+            background: #48bb78;
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+
+        .mastery-text {
+            font-weight: 600;
+            color: #2d3748;
+            min-width: 60px;
+        }
+
+        .vocab-date {
+            font-size: 0.85em;
+            color: #718096;
+            margin-top: 10px;
+        }
+
+        .vocab-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .vocab-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .vocab-btn-practice {
+            background: #667eea;
+            color: white;
+        }
+
+        .vocab-btn-practice:hover {
+            background: #5a67d8;
+        }
+
+        .vocab-btn-delete {
+            background: #fc8181;
+            color: white;
+        }
+
+        .vocab-btn-delete:hover {
+            background: #f56565;
+        }
+
+        /* Search Bar */
+        .search-section {
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding-left: 45px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+
+        /* Filter Chips */
+        .filter-chips {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .chip {
+            padding: 8px 16px;
+            background: #edf2f7;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+
+        .chip:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .chip.active {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Vocabulary Builder</h1>
+
+        <!-- Stats Section -->
+        <div class="stats-section" id="statsSection">
+            <div class="stat-card">
+                <div class="stat-number" id="totalWords">0</div>
+                <div class="stat-label">Total Words</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="languagesCount">0</div>
+                <div class="stat-label">Languages</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="masteryAvg">0%</div>
+                <div class="stat-label">Avg. Mastery</div>
+            </div>
+        </div>
+
+        <!-- Main Card -->
+        <div class="main-card">
+            <h2>➕ Add New Word</h2>
+            
+            <div class="form-group">
+                <label>📝 Word:</label>
+                <input type="text" id="wordInput" placeholder="Enter word to translate (e.g., hello, good morning, independent)">
+            </div>
+            
+            <div class="form-group">
+                <label>🌍 Select Language:</label>
+                
+                <!-- Indian Languages (22) -->
+                <div class="language-group">
+                    <h4>🇮🇳 Indian Languages (22)</h4>
+                    <div class="language-row">
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_mr" value="mr" checked>
+                            <label for="lang_mr">Marathi (मराठी)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_hi" value="hi">
+                            <label for="lang_hi">Hindi (हिन्दी)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_gom" value="gom">
+                            <label for="lang_gom">Konkani (कोंकणी)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_bn" value="bn">
+                            <label for="lang_bn">Bengali (বাংলা)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_te" value="te">
+                            <label for="lang_te">Telugu (తెలుగు)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_ta" value="ta">
+                            <label for="lang_ta">Tamil (தமிழ்)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_kn" value="kn">
+                            <label for="lang_kn">Kannada (ಕನ್ನಡ)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_ml" value="ml">
+                            <label for="lang_ml">Malayalam (മലയാളം)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_gu" value="gu">
+                            <label for="lang_gu">Gujarati (ગુજરાતી)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_pa" value="pa">
+                            <label for="lang_pa">Punjabi (ਪੰਜਾਬੀ)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_or" value="or">
+                            <label for="lang_or">Odia (ଓଡ଼ିଆ)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_as" value="as">
+                            <label for="lang_as">Assamese (অসমীয়া)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_ur" value="ur">
+                            <label for="lang_ur">Urdu (اردو)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_sa" value="sa">
+                            <label for="lang_sa">Sanskrit (संस्कृतम्)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_ne" value="ne">
+                            <label for="lang_ne">Nepali (नेपाली)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_sd" value="sd">
+                            <label for="lang_sd">Sindhi (سنڌي)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_ks" value="ks">
+                            <label for="lang_ks">Kashmiri (कॉशुर)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_mni" value="mni">
+                            <label for="lang_mni">Manipuri (মৈতৈলোন্)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_doi" value="doi">
+                            <label for="lang_doi">Dogri (डोगरी)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_brx" value="brx">
+                            <label for="lang_brx">Bodo (बर')</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_mai" value="mai">
+                            <label for="lang_mai">Maithili (मैथिली)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇳</span>
+                            <input type="radio" name="language" id="lang_sat" value="sat">
+                            <label for="lang_sat">Santali (ᱥᱟᱱᱛᱟᱲᱤ)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Foreign Languages (10) -->
+                <div class="language-group">
+                    <h4>🌐 Foreign Languages (10)</h4>
+                    <div class="language-row">
+                        <div class="language-option">
+                            <span class="flag">🇪🇸</span>
+                            <input type="radio" name="language" id="lang_es" value="es">
+                            <label for="lang_es">Spanish (Español)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇫🇷</span>
+                            <input type="radio" name="language" id="lang_fr" value="fr">
+                            <label for="lang_fr">French (Français)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇩🇪</span>
+                            <input type="radio" name="language" id="lang_de" value="de">
+                            <label for="lang_de">German (Deutsch)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇮🇹</span>
+                            <input type="radio" name="language" id="lang_it" value="it">
+                            <label for="lang_it">Italian (Italiano)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇵🇹</span>
+                            <input type="radio" name="language" id="lang_pt" value="pt">
+                            <label for="lang_pt">Portuguese (Português)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇷🇺</span>
+                            <input type="radio" name="language" id="lang_ru" value="ru">
+                            <label for="lang_ru">Russian (Русский)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇨🇳</span>
+                            <input type="radio" name="language" id="lang_zh" value="zh">
+                            <label for="lang_zh">Chinese (中文)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇯🇵</span>
+                            <input type="radio" name="language" id="lang_ja" value="ja">
+                            <label for="lang_ja">Japanese (日本語)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇰🇷</span>
+                            <input type="radio" name="language" id="lang_ko" value="ko">
+                            <label for="lang_ko">Korean (한국어)</label>
+                        </div>
+                        <div class="language-option">
+                            <span class="flag">🇦🇪</span>
+                            <input type="radio" name="language" id="lang_ar" value="ar">
+                            <label for="lang_ar">Arabic (العربية)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>🔤 Translation:</label>
+                <input type="text" id="translationOutput" readonly placeholder="Translation will appear here">
+            </div>
+            
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="translateWord()">🌐 Translate Now</button>
+                <button class="btn btn-success" onclick="addToVocabulary()">➕ Add to Vocabulary</button>
+                <button class="btn btn-secondary" onclick="clearForm()">🗑️ Clear</button>
+            </div>
+            
+            <div id="statusMessage"></div>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="main-card">
+            <h2>🔍 Search Words</h2>
+            
+            <div class="search-section">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search words or translations..." onkeyup="filterVocabulary()">
+                </div>
+            </div>
+            
+            <div class="filter-chips">
+                <div class="chip active" onclick="filterByLanguage('all')">All Languages</div>
+                <div class="chip" onclick="filterByLanguage('indian')">🇮🇳 Indian</div>
+                <div class="chip" onclick="filterByLanguage('foreign')">🌐 Foreign</div>
+                <div class="chip" onclick="filterByMastery('high')">⭐ High Mastery (80%+)</div>
+                <div class="chip" onclick="filterByMastery('medium')">📊 Medium (40-79%)</div>
+                <div class="chip" onclick="filterByMastery('low')">🎯 Low (0-39%)</div>
+            </div>
+        </div>
+
+        <!-- Vocabulary List -->
+        <div class="main-card">
+            <h2>📖 My Vocabulary</h2>
+            <div id="vocabularyList" class="vocabulary-grid">
+                <!-- Vocabulary cards will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language mapping for display names
+        const languageNames = {
+            'mr': 'Marathi (मराठी)',
+            'hi': 'Hindi (हिन्दी)',
+            'gom': 'Konkani (कोंकणी)',
+            'bn': 'Bengali (বাংলা)',
+            'te': 'Telugu (తెలుగు)',
+            'ta': 'Tamil (தமிழ்)',
+            'kn': 'Kannada (ಕನ್ನಡ)',
+            'ml': 'Malayalam (മലയാളം)',
+            'gu': 'Gujarati (ગુજરાતી)',
+            'pa': 'Punjabi (ਪੰਜਾਬੀ)',
+            'or': 'Odia (ଓଡ଼ିଆ)',
+            'as': 'Assamese (অসমীয়া)',
+            'ur': 'Urdu (اردو)',
+            'sa': 'Sanskrit (संस्कृतम्)',
+            'ne': 'Nepali (नेपाली)',
+            'sd': 'Sindhi (سنڌي)',
+            'ks': 'Kashmiri (कॉशुर)',
+            'mni': 'Manipuri (মৈতৈলোন্)',
+            'doi': 'Dogri (डोगरी)',
+            'sat': 'Santali (ᱥᱟᱱᱛᱟᱲᱤ)',
+            'es': 'Spanish (Español)',
+            'fr': 'French (Français)',
+            'de': 'German (Deutsch)',
+            'it': 'Italian (Italiano)',
+            'pt': 'Portuguese (Português)',
+            'ru': 'Russian (Русский)',
+            'zh': 'Chinese (中文)',
+            'ja': 'Japanese (日本語)',
+            'ko': 'Korean (한국어)',
+            'ar': 'Arabic (العربية)'
+        };
+
+        // Language type (Indian or Foreign)
+        const languageType = {
+            'mr': 'indian', 'hi': 'indian', 'gom': 'indian', 'bn': 'indian', 'te': 'indian',
+            'ta': 'indian', 'kn': 'indian', 'ml': 'indian', 'gu': 'indian', 'pa': 'indian',
+            'or': 'indian', 'as': 'indian', 'ur': 'indian', 'sa': 'indian', 'ne': 'indian',
+            'sd': 'indian', 'ks': 'indian', 'mni': 'indian', 'doi': 'indian', 'brx': 'indian',
+            'mai': 'indian', 'sat': 'indian', 'es': 'foreign', 'fr': 'foreign', 'de': 'foreign',
+            'it': 'foreign', 'pt': 'foreign', 'ru': 'foreign', 'zh': 'foreign', 'ja': 'foreign',
+            'ko': 'foreign', 'ar': 'foreign'
+        };
+
+        let currentFilter = 'all';
+        let searchTerm = '';
+
+        // Translation function using MyMemory API
+        async function translateWord() {
+            const word = document.getElementById('wordInput').value;
+            const selectedLanguage = document.querySelector('input[name="language"]:checked');
+            
+            if (!selectedLanguage) {
+                showStatus('Please select a language', 'error');
+                return;
+            }
+            
+            const targetLang = selectedLanguage.value;
+            
+            if (!word) {
+                showStatus('Please enter a word', 'error');
+                return;
+            }
+            
+            showStatus('Translating...', 'info');
+            
+            try {
+                // Using MyMemory Translation API (free, no key required)
+                const response = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=en|${targetLang}`);
+                const data = await response.json();
+                
+                if (data.responseData && data.responseData.translatedText) {
+                    document.getElementById('translationOutput').value = data.responseData.translatedText;
+                    showStatus('Translation fetched successfully! ✓', 'success');
+                } else {
+                    throw new Error('Translation failed');
+                }
+            } catch (error) {
+                console.error('Translation error:', error);
+                
+                // Fallback translations for common words
+                const fallbackTranslations = {
+                    'hello': {
+                        'mr': 'नमस्ते', 'hi': 'नमस्ते', 'gom': 'नमस्ते', 'bn': 'হ্যালো',
+                        'te': 'హలో', 'ta': 'வணக்கம்', 'kn': 'ನಮಸ್ಕಾರ', 'ml': 'ഹലോ',
+                        'gu': 'હેલો', 'pa': 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ', 'or': 'ନମସ୍କାର', 'as': 'নমস্কাৰ',
+                        'ur': 'ہیلو', 'sa': 'नमस्ते', 'ne': 'नमस्ते', 'sd': 'هيلو',
+                        'ks': 'ہیلو', 'mni': 'হ্যালো', 'doi': 'नमस्ते', 'brx': 'नमस्ते',
+                        'mai': 'नमस्ते', 'sat': 'ᱦᱮᱞᱚ', 'es': 'hola', 'fr': 'bonjour',
+                        'de': 'hallo', 'it': 'ciao', 'pt': 'olá', 'ru': 'привет',
+                        'zh': '你好', 'ja': 'こんにちは', 'ko': '안녕하세요', 'ar': 'مرحبا'
+                    },
+                    'good morning': {
+                        'mr': 'शुभ प्रभात', 'hi': 'शुभ प्रभात', 'gom': 'शुभ प्रभात',
+                        'es': 'buenos días', 'fr': 'bonjour', 'de': 'guten Morgen',
+                        'it': 'buongiorno', 'pt': 'bom dia', 'ru': 'доброе утро',
+                        'zh': '早上好', 'ja': 'おはようございます', 'ko': '좋은 아침입니다',
+                        'ar': 'صباح الخير'
+                    },
+                    'independent': {
+                        'mr': 'स्वतंत्र', 'hi': 'स्वतंत्र', 'gom': 'स्वतंत्र',
+                        'es': 'independiente', 'fr': 'indépendant', 'de': 'unabhängig',
+                        'it': 'indipendente', 'pt': 'independente', 'ru': 'независимый',
+                        'zh': '独立', 'ja': '独立した', 'ko': '독립적인', 'ar': 'مستقل'
+                    }
+                };
+                
+                const lowerWord = word.toLowerCase();
+                if (fallbackTranslations[lowerWord] && fallbackTranslations[lowerWord][targetLang]) {
+                    document.getElementById('translationOutput').value = fallbackTranslations[lowerWord][targetLang];
+                    showStatus('Translation fetched successfully! (Fallback) ✓', 'success');
+                } else {
+                    document.getElementById('translationOutput').value = '[Translation unavailable]';
+                    showStatus('Translation service unavailable. Please try again.', 'error');
+                }
+            }
+        }
+
+        // Add to vocabulary
+        function addToVocabulary() {
+            const word = document.getElementById('wordInput').value;
+            const translation = document.getElementById('translationOutput').value;
+            const selectedLanguage = document.querySelector('input[name="language"]:checked');
+            
+            if (!selectedLanguage) {
+                showStatus('Please select a language', 'error');
+                return;
+            }
+            
+            const languageCode = selectedLanguage.value;
+            
+            if (!word || !translation || translation === '[Translation unavailable]') {
+                showStatus('Please get a valid translation first', 'error');
+                return;
+            }
+            
+            // Get existing vocabulary
+            let vocabulary = JSON.parse(localStorage.getItem('vocabulary') || '[]');
+            
+            // Check for duplicates
+            const exists = vocabulary.some(item => 
+                item.word.toLowerCase() === word.toLowerCase() && 
+                item.languageCode === languageCode
+            );
+            
+            if (exists) {
+                showStatus('This word already exists in your vocabulary!', 'error');
+                return;
+            }
+            
+            // Add new word with random mastery (0-100)
+            const newItem = {
+                id: Date.now(),
+                word: word,
+                translation: translation,
+                languageCode: languageCode,
+                language: languageNames[languageCode] || languageCode,
+                languageType: languageType[languageCode] || 'foreign',
+                mastery: Math.floor(Math.random() * 100),
+                dateAdded: new Date().toISOString(),
+                lastPracticed: null
+            };
+            
+            vocabulary.push(newItem);
+            
+            // Save to localStorage
+            localStorage.setItem('vocabulary', JSON.stringify(vocabulary));
+            
+            showStatus('Added to vocabulary! ✓', 'success');
+            
+            // Clear inputs
+            document.getElementById('wordInput').value = '';
+            document.getElementById('translationOutput').value = '';
+            
+            // Refresh display
+            displayVocabulary();
+            updateStats();
+        }
+
+        // Clear form
+        function clearForm() {
+            document.getElementById('wordInput').value = '';
+            document.getElementById('translationOutput').value = '';
+            document.querySelector('input[name="language"][value="mr"]').checked = true;
+            showStatus('Form cleared', 'info');
+        }
+
+        // Show status message
+        function showStatus(message, type) {
+            const statusEl = document.getElementById('statusMessage');
+            statusEl.textContent = message;
+            statusEl.style.display = 'block';
+            statusEl.className = `status-${type}`;
+            
+            setTimeout(() => {
+                statusEl.style.display = 'none';
+            }, 3000);
+        }
+
+        // Display vocabulary
+        function displayVocabulary() {
+            const vocabularyList = document.getElementById('vocabularyList');
+            let vocabulary = JSON.parse(localStorage.getItem('vocabulary') || '[]');
+            
+            // Apply filters
+            vocabulary = vocabulary.filter(item => {
+                // Language type filter
+                if (currentFilter === 'indian' && item.languageType !== 'indian') return false;
+                if (currentFilter === 'foreign' && item.languageType !== 'foreign') return false;
+                
+                // Mastery filters
+                if (currentFilter === 'high' && item.mastery < 80) return false;
+                if (currentFilter === 'medium' && (item.mastery < 40 || item.mastery >= 80)) return false;
+                if (currentFilter === 'low' && item.mastery >= 40) return false;
+                
+                // Search filter
+                if (searchTerm) {
+                    const term = searchTerm.toLowerCase();
+                    return item.word.toLowerCase().includes(term) || 
+                           item.translation.toLowerCase().includes(term);
+                }
+                
+                return true;
+            });
+            
+            if (vocabulary.length === 0) {
+                vocabularyList.innerHTML = '<div style="text-align: center; padding: 40px; color: #718096;">No words found. Add your first word!</div>';
+                return;
+            }
+            
+            // Sort by date added (newest first)
+            vocabulary.sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+            
+            vocabularyList.innerHTML = vocabulary.map(item => `
+                <div class="vocab-card">
+                    <div class="vocab-word">${escapeHtml(item.word)}</div>
+                    <div class="vocab-translation">${escapeHtml(item.translation)}</div>
+                    <div class="vocab-language">
+                        ${item.languageType === 'indian' ? '🇮🇳' : '🌐'} ${escapeHtml(item.language)}
+                    </div>
+                    <div class="vocab-mastery">
+                        <div class="mastery-bar">
+                            <div class="mastery-progress" style="width: ${item.mastery}%"></div>
+                        </div>
+                        <span class="mastery-text">${item.mastery}%</span>
+                    </div>
+                    <div class="vocab-date">
+                        Added: ${new Date(item.dateAdded).toLocaleDateString()}
+                        ${item.lastPracticed ? '• Last practiced: ' + new Date(item.lastPracticed).toLocaleDateString() : ''}
+                    </div>
+                    <div class="vocab-actions">
+                        <button class="vocab-btn vocab-btn-practice" onclick="updateMastery(${item.id})">📚 Practice</button>
+                        <button class="vocab-btn vocab-btn-delete" onclick="deleteWord(${item.id})">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Escape HTML to prevent XSS
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Update mastery
+        function updateMastery(id) {
+            let vocabulary = JSON.parse(localStorage.getItem('vocabulary') || '[]');
+            const index = vocabulary.findIndex(item => item.id === id);
+            
+            if (index !== -1) {
+                // Increase mastery by 10%, max 100%
+                vocabulary[index].mastery = Math.min(100, vocabulary[index].mastery + 10);
+                vocabulary[index].lastPracticed = new Date().toISOString();
+                
+                localStorage.setItem('vocabulary', JSON.stringify(vocabulary));
+                displayVocabulary();
+                updateStats();
+                showStatus('Mastery updated! ✓', 'success');
+            }
+        }
+
+        // Delete word
+        function deleteWord(id) {
+            if (confirm('Are you sure you want to delete this word?')) {
+                let vocabulary = JSON.parse(localStorage.getItem('vocabulary') || '[]');
+                vocabulary = vocabulary.filter(item => item.id !== id);
+                localStorage.setItem('vocabulary', JSON.stringify(vocabulary));
+                displayVocabulary();
+                updateStats();
+                showStatus('Word deleted', 'info');
+            }
+        }
+
+        // Filter by language
+        function filterByLanguage(type) {
+            currentFilter = type;
+            updateActiveChip();
+            displayVocabulary();
+        }
+
+        // Filter by mastery
+        function filterByMastery(level) {
+            currentFilter = level;
+            updateActiveChip();
+            displayVocabulary();
+        }
+
+        // Update active chip
+        function updateActiveChip() {
+            document.querySelectorAll('.chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            
+            const chips = document.querySelectorAll('.chip');
+            for (let chip of chips) {
+                if (chip.textContent.includes('All') && currentFilter === 'all') chip.classList.add('active');
+                if (chip.textContent.includes('Indian') && currentFilter === 'indian') chip.classList.add('active');
+                if (chip.textContent.includes('Foreign') && currentFilter === 'foreign') chip.classList.add('active');
+                if (chip.textContent.includes('High') && currentFilter === 'high') chip.classList.add('active');
+                if (chip.textContent.includes('Medium') && currentFilter === 'medium') chip.classList.add('active');
+                if (chip.textContent.includes('Low') && currentFilter === 'low') chip.classList.add('active');
+            }
+        }
+
+        // Search filter
+        function filterVocabulary() {
+            searchTerm = document.getElementById('searchInput').value;
+            displayVocabulary();
+        }
+
+        // Update statistics
+        function updateStats() {
+            const vocabulary = JSON.parse(localStorage.getItem('vocabulary') || '[]');
+            
+            document.getElementById('totalWords').textContent = vocabulary.length;
+            
+            const uniqueLanguages = new Set(vocabulary.map(item => item.languageCode)).size;
+            document.getElementById('languagesCount').textContent = uniqueLanguages;
+            
+            const avgMastery = vocabulary.length > 0 
+                ? Math.round(vocabulary.reduce((sum, item) => sum + item.mastery, 0) / vocabulary.length)
+                : 0;
+            document.getElementById('masteryAvg').textContent = avgMastery + '%';
+        }
+
+        // Auto-translate when language changes
+        document.querySelectorAll('input[name="language"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const word = document.getElementById('wordInput').value;
+                if (word) {
+                    translateWord();
+                }
+            });
+        });
+
+        // Initialize on page load
+        window.onload = function() {
+            // Add sample data if vocabulary is empty
+            if (!localStorage.getItem('vocabulary')) {
+                const sampleData = [
+                    {
+                        id: 1,
+                        word: 'hello',
+                        translation: 'नमस्ते',
+                        languageCode: 'hi',
+                        language: 'Hindi (हिन्दी)',
+                        languageType: 'indian',
+                        mastery: 80,
+                        dateAdded: new Date().toISOString()
+                    },
+                    {
+                        id: 2,
+                        word: 'good morning',
+                        translation: 'सुप्रभात',
+                        languageCode: 'mr',
+                        language: 'Marathi (मराठी)',
+                        languageType: 'indian',
+                        mastery: 60,
+                        dateAdded: new Date().toISOString()
+                    },
+                    {
+                        id: 3,
+                        word: 'independent',
+                        translation: 'स्वतंत्र',
+                        languageCode: 'gom',
+                        language: 'Konkani (कोंकणी)',
+                        languageType: 'indian',
+                        mastery: 40,
+                        dateAdded: new Date().toISOString()
+                    },
+                    {
+                        id: 4,
+                        word: 'hello',
+                        translation: 'hola',
+                        languageCode: 'es',
+                        language: 'Spanish (Español)',
+                        languageType: 'foreign',
+                        mastery: 30,
+                        dateAdded: new Date().toISOString()
+                    }
+                ];
+                localStorage.setItem('vocabulary', JSON.stringify(sampleData));
+            }
+            
+            displayVocabulary();
+            updateStats();
+        };
+    </script>
+</body>
+</html>

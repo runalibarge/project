@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BhashaSetu - India's Own Language Translator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --saffron: #FF9933;
+            --green: #138808;
+            --white: #FFFFFF;
+            --navy: #000080;
+            --gold: #FFD700;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .floating-particle {
+            position: absolute;
+            background: var(--saffron);
+            border-radius: 50%;
+            animation: float 6s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--saffron);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 153, 51, 0.3);
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .logo-text span:first-child {
+            color: var(--saffron);
+        }
+
+        .logo-text span:last-child {
+            color: var(--green);
+        }
+
+        .logo-sub {
+            font-size: 14px;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--saffron), var(--green));
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            color: white !important;
+            padding: 10px 25px !important;
+            border-radius: 30px;
+            font-weight: 600 !important;
+            box-shadow: 0 5px 15px rgba(255, 153, 51, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s !important;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 153, 51, 0.4);
+        }
+
+        .login-btn::after {
+            display: none;
+        }
+
+        .hero {
+            padding: 60px 5%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: 'भारत';
+            position: absolute;
+            right: -50px;
+            top: -50px;
+            font-size: 200px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.1);
+            transform: rotate(15deg);
+            white-space: nowrap;
+        }
+
+        .hero-content {
+            flex: 1;
+            color: white;
+        }
+
+        .hero-badge {
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-image i {
+            font-size: 200px;
+            color: var(--gold);
+            text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .translator-card {
+            max-width: 1000px;
+            margin: 0 auto 50px;
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 10;
+            border: 3px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, var(--saffron), var(--green)) border-box;
+        }
+
+        .language-selector {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 20px;
+        }
+
+        .lang-box {
+            flex: 1;
+        }
+
+        .lang-box label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .lang-box select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .lang-box select:focus {
+            border-color: var(--saffron);
+        }
+
+        .swap-btn {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 25px;
+        }
+
+        .swap-btn:hover {
+            transform: rotate(180deg) scale(1.1);
+        }
+
+        .voice-btn {
+            background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .voice-btn i {
+            margin-right: 10px;
+        }
+
+        .voice-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .voice-btn.listening {
+            background: linear-gradient(135deg, #ff4444, #ff6b6b);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .text-areas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .text-box {
+            position: relative;
+        }
+
+        .lang-indicator {
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 25px 15px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 16px;
+            resize: none;
+            outline: none;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            border-color: var(--saffron);
+        }
+
+        .char-count {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        .action-buttons {
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .copy-btn, .voice-output-btn {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s;
+            padding: 5px;
+        }
+
+        .copy-btn:hover, .voice-output-btn:hover {
+            color: var(--saffron);
+            transform: scale(1.1);
+        }
+
+        .voice-output-btn.speaking {
+            color: var(--green);
+            animation: pulse 1s infinite;
+        }
+
+        /* ADDED: Save Vocabulary Button Styles */
+        .save-vocab-btn {
+            background: linear-gradient(135deg, #FF9933, #138808);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 10px;
+            transition: all 0.3s;
+        }
+
+        .save-vocab-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 153, 51, 0.4);
+        }
+
+        .translate-btn {
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto 0;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(255, 153, 51, 0.3);
+        }
+
+        .translate-btn:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 153, 51, 0.4);
+        }
+
+        .translate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .error-message, .success-message, .info-message {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            border: 1px solid #fcc;
+        }
+
+        .success-message {
+            background: #efe;
+            color: #3c3;
+            border: 1px solid #cfc;
+        }
+
+        .info-message {
+            background: #e6f3ff;
+            color: #0066cc;
+            border: 1px solid #b8daff;
+        }
+
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--saffron);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .features-section {
+            padding: 60px 5%;
+            background: white;
+            border-radius: 30px 30px 0 0;
+            margin-top: 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .section-title h2 span {
+            color: var(--saffron);
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--saffron), var(--green));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 32px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .languages-section {
+            padding: 60px 5%;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+        }
+
+        .language-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            max-width: 1200px;
+            margin: 40px auto 0;
+        }
+
+        .language-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .language-card:hover {
+            border-color: var(--saffron);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 153, 51, 0.2);
+        }
+
+        .language-card i {
+            font-size: 30px;
+            margin-bottom: 10px;
+            color: var(--saffron);
+        }
+
+        .language-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .language-native {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .testimonials-section {
+            padding: 60px 5%;
+            background: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto 0;
+        }
+
+        .testimonial-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 60px;
+            color: var(--saffron);
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .testimonial-location {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .cta-section {
+            padding: 60px 5%;
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .cta-btn {
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .cta-btn-primary {
+            background: white;
+            color: var(--saffron);
+        }
+
+        .cta-btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .cta-btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-btn-secondary:hover {
+            background: white;
+            color: var(--saffron);
+        }
+
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 60px 5% 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--saffron), var(--green));
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 5%;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .text-areas {
+                grid-template-columns: 1fr;
+            }
+
+            .language-selector {
+                flex-direction: column;
+            }
+
+            .swap-btn {
+                transform: rotate(90deg);
+                margin: 10px 0;
+            }
+
+            .swap-btn:hover {
+                transform: rotate(270deg) scale(1.1);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="animated-bg" id="animatedBg"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">भा</div>
+            <div>
+                <div class="logo-text">
+                    <span>Bhasha</span><span>Setu</span>
+                </div>
+                <div class="logo-sub">India's Own Language Bridge</div>
+            </div>
+        </div>
+        <div class="nav-links">
+        <a href="#home" class="nav-link">Home</a>
+<a href="#translator" class="nav-link">Translate</a>
+<a href="#features" class="nav-link">Features</a>
+<a href="#languages" class="nav-link">Languages</a>
+<a href="#about" class="nav-link">About</a>
+<a href="/dashboard" class="nav-link">Dashboard</a>
+<a href="/auth/login" class="nav-link login-btn">
+<i class="fas fa-user"></i> Login
+</a>
+            
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-indian-rupee-sign"></i> Completely Free
+            </div>
+            <h1>
+                <span>India's 22 Languages</span><br>Your Own Translator
+            </h1>
+            <p>Translate easily between Hindi, Bengali, Tamil, Telugu, Gujarati and 17 other Indian languages. No more language barriers.</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">22</div>
+                    <div class="stat-label">Indian Languages</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Foreign Languages</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Happy Users</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-language"></i>
+        </div>
+    </section>
+
+    <!-- Translator Card -->
+    <section id="translator" class="translator-card">
+        <div class="language-selector">
+            <div class="lang-box">
+                <label><i class="fas fa-globe"></i> From Language</label>
+                <select id="sourceLang">
+                    <option value="auto" selected>🌐 Auto Detect</option>
+                    <optgroup label="🇮🇳 Indian Languages">
+                        <option value="hi">🇮🇳 Hindi (हिन्दी)</option>
+                        <option value="bn">🇮🇳 Bengali (বাংলা)</option>
+                        <option value="te">🇮🇳 Telugu (తెలుగు)</option>
+                        <option value="mr">🇮🇳 Marathi (मराठी)</option>
+                        <option value="ta">🇮🇳 Tamil (தமிழ்)</option>
+                        <option value="ur">🇮🇳 Urdu (اردو)</option>
+                        <option value="gu">🇮🇳 Gujarati (ગુજરાતી)</option>
+                        <option value="kn">🇮🇳 Kannada (ಕನ್ನಡ)</option>
+                        <option value="ml">🇮🇳 Malayalam (മലയാളം)</option>
+                        <option value="or">🇮🇳 Odia (ଓଡ଼ିଆ)</option>
+                        <option value="pa">🇮🇳 Punjabi (ਪੰਜਾਬੀ)</option>
+                        <option value="as">🇮🇳 Assamese (অসমীয়া)</option>
+                    </optgroup>
+                    <optgroup label="🌍 Foreign Languages">
+                        <option value="en">🇬🇧 English</option>
+                        <option value="es">🇪🇸 Spanish</option>
+                        <option value="fr">🇫🇷 French</option>
+                        <option value="de">🇩🇪 German</option>
+                        <option value="ja">🇯🇵 Japanese</option>
+                        <option value="zh">🇨🇳 Chinese</option>
+                        <option value="ar">🇸🇦 Arabic</option>
+                        <option value="ru">🇷🇺 Russian</option>
+                        <option value="pt">🇵🇹 Portuguese</option>
+                        <option value="it">🇮🇹 Italian</option>
+                    </optgroup>
+                </select>
+            </div>
+            <button class="swap-btn" id="swapBtn"><i class="fas fa-exchange-alt"></i></button>
+            <div class="lang-box">
+                <label><i class="fas fa-globe"></i> To Language</label>
+                <select id="targetLang">
+                    <optgroup label="🇮🇳 Indian Languages">
+                        <option value="hi">🇮🇳 Hindi (हिन्दी)</option>
+                        <option value="bn">🇮🇳 Bengali (বাংলা)</option>
+                        <option value="te">🇮🇳 Telugu (తెలుగు)</option>
+                        <option value="mr">🇮🇳 Marathi (मराठी)</option>
+                        <option value="ta">🇮🇳 Tamil (தமிழ்)</option>
+                        <option value="ur">🇮🇳 Urdu (اردو)</option>
+                        <option value="gu" selected>🇮🇳 Gujarati (ગુજરાતી)</option>
+                        <option value="kn">🇮🇳 Kannada (ಕನ್ನಡ)</option>
+                        <option value="ml">🇮🇳 Malayalam (മലയാളം)</option>
+                        <option value="or">🇮🇳 Odia (ଓଡ଼ିଆ)</option>
+                        <option value="pa">🇮🇳 Punjabi (ਪੰਜਾਬੀ)</option>
+                        <option value="as">🇮🇳 Assamese (অসমীয়া)</option>
+                    </optgroup>
+                    <optgroup label="🌍 Foreign Languages">
+                        <option value="en">🇬🇧 English</option>
+                        <option value="es">🇪🇸 Spanish</option>
+                        <option value="fr">🇫🇷 French</option>
+                        <option value="de">🇩🇪 German</option>
+                        <option value="ja">🇯🇵 Japanese</option>
+                        <option value="zh">🇨🇳 Chinese</option>
+                        <option value="ar">🇸🇦 Arabic</option>
+                        <option value="ru">🇷🇺 Russian</option>
+                        <option value="pt">🇵🇹 Portuguese</option>
+                        <option value="it">🇮🇹 Italian</option>
+                    </optgroup>
+                </select>
+            </div>
+        </div>
+
+        <button class="voice-btn" id="voiceBtn">
+            <i class="fas fa-microphone"></i> Start Voice Input
+        </button>
+
+        <div class="text-areas">
+            <div class="text-box">
+                <div class="lang-indicator" id="sourceIndicator">Auto Detect</div>
+                <textarea id="inputText" placeholder="Type or speak here..."></textarea>
+                <div class="char-count" id="charCount">0/500</div>
+            </div>
+            <div class="text-box">
+                <div class="lang-indicator" id="targetIndicator">Gujarati</div>
+                <textarea id="outputText" placeholder="Translation will appear here..." readonly></textarea>
+                <div class="action-buttons">
+                    <button class="copy-btn" onclick="copyTranslation()" title="Copy to clipboard">
+                        <i class="far fa-copy"></i>
+                    </button>
+                    <button class="voice-output-btn" id="voiceOutputBtn" onclick="speakTranslation()" title="Listen to translation">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <!-- ADDED: Save to Vocabulary Button -->
+                    <button class="save-vocab-btn" onclick="saveToVocabulary()" title="Save to vocabulary">
+                        <i class="fas fa-bookmark"></i> Save
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <button class="translate-btn" id="translateBtn">
+            <i class="fas fa-arrow-right"></i> Translate Now
+        </button>
+
+        <!-- Messages -->
+        <div class="error-message" id="errorMessage"></div>
+        <div class="success-message" id="successMessage"></div>
+        <div class="info-message" id="infoMessage"></div>
+
+        <!-- Loader -->
+        <div class="loader" id="loader"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="section-title">
+            <h2>Our <span>Special Features</span></h2>
+            <p>Why choose BhashaSetu?</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-language"></i></div>
+                <h3>22 Indian Languages</h3>
+                <p>Translate between Hindi, Bengali, Tamil, Telugu, Gujarati and 17 other Indian languages</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-microphone"></i></div>
+                <h3>Voice Translation</h3>
+                <p>Just speak, we'll recognize your voice and translate instantly</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-book"></i></div>
+                <h3>Vocabulary Builder</h3>
+                <p>Save important words and review them later</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-history"></i></div>
+                <h3>Translation History</h3>
+                <p>View your past translations and reuse them anytime</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-infinity"></i></div>
+                <h3>Completely Free</h3>
+                <p>No charges, no limits, absolutely free for everyone</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Languages Section -->
+    <section id="languages" class="languages-section">
+        <div class="section-title">
+            <h2>Our <span>Languages</span></h2>
+            <p>22 Indian + 10 Foreign Languages</p>
+        </div>
+
+        <div class="language-grid">
+            <div class="language-card" onclick="setLanguage('hi')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">Hindi</div>
+                <div class="language-native">हिन्दी</div>
+            </div>
+            <div class="language-card" onclick="setLanguage('bn')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">Bengali</div>
+                <div class="language-native">বাংলা</div>
+            </div>
+            <div class="language-card" onclick="setLanguage('te')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">Telugu</div>
+                <div class="language-native">తెలుగు</div>
+            </div>
+            <div class="language-card" onclick="setLanguage('mr')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">Marathi</div>
+                <div class="language-native">मराठी</div>
+            </div>
+            <div class="language-card" onclick="setLanguage('ta')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">Tamil</div>
+                <div class="language-native">தமிழ்</div>
+            </div>
+            <div class="language-card" onclick="setLanguage('gu')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">Gujarati</div>
+                <div class="language-native">ગુજરાતી</div>
+            </div>
+            <div class="language-card" onclick="setLanguage('kn')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">Kannada</div>
+                <div class="language-native">ಕನ್ನಡ</div>
+            </div>
+            <div class="language-card" onclick="setLanguage('ml')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">Malayalam</div>
+                <div class="language-native">മലയാളം</div>
+            </div>
+            <div class="language-card" onclick="setLanguage('or')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">Odia</div>
+                <div class="language-native">ଓଡ଼ିଆ</div>
+            </div>
+            <div class="language-card" onclick="setLanguage('pa')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">Punjabi</div>
+                <div class="language-native">ਪੰਜਾਬੀ</div>
+            </div>
+            <div class="language-card" onclick="setLanguage('as')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">Assamese</div>
+                <div class="language-native">অসমীয়া</div>
+            </div>
+            <div class="language-card" onclick="setLanguage('ur')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">Urdu</div>
+                <div class="language-native">اردو</div>
+            </div>
+            <div class="language-card" onclick="setLanguage('en')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">English</div>
+                <div class="language-native">English</div>
+            </div>
+            <div class="language-card" onclick="setLanguage('es')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">Spanish</div>
+                <div class="language-native">Español</div>
+            </div>
+            <div class="language-card" onclick="setLanguage('fr')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">French</div>
+                <div class="language-native">Français</div>
+            </div>
+            <div class="language-card" onclick="setLanguage('ja')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">Japanese</div>
+                <div class="language-native">日本語</div>
+            </div>
+            <div class="language-card" onclick="setLanguage('ar')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">Arabic</div>
+                <div class="language-native">العربية</div>
+            </div>
+            <div class="language-card" onclick="setLanguage('ru')">
+                <i class="fas fa-flag"></i>
+                <div class="language-name">Russian</div>
+                <div class="language-native">Русский</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="section-title">
+            <h2>What Our <span>Users Say</span></h2>
+            <p>Their experiences</p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "I'm from Gujarat and work in Mumbai. BhashaSetu helped me learn Marathi very quickly."
+                </div>
+                <div class="testimonial-author">Rahul Desai</div>
+                <div class="testimonial-location">Mumbai, Maharashtra</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "Bengali to Tamil translation is very accurate."
+                </div>
+                <div class="testimonial-author">Priya Chatterjee</div>
+                <div class="testimonial-location">Chennai, Tamil Nadu</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-text">
+                    "Speaking in Punjabi and getting Hindi translation - amazing!"
+                </div>
+                <div class="testimonial-author">Amanpreet Singh</div>
+                <div class="testimonial-location">Delhi</div>
+            </div>
+        </div>
+    </section>
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Start Today!</h2>
+        <p>Enjoy free translation in 22 Indian languages</p>
+        <div class="cta-buttons">
+            <a href="#translator" class="cta-btn cta-btn-primary">Translate Now</a>
+            <a href="/auth/register" class="cta-btn cta-btn-secondary">Create Free Account</a>
+        </div>
+    </section>
+    
+    <section id="about" class="features-section">
+    <div class="section-title">
+        <h2>About <span>BhashaSetu</span></h2>
+        <p>India's own language translation platform</p>
+    </div>
+
+    <div style="max-width:900px;margin:auto;text-align:center;color:#555;font-size:18px;line-height:1.7;">
+        BhashaSetu is a multilingual translation platform designed to connect
+        people across India’s diverse languages. It allows users to translate
+        between 22 Indian languages and multiple foreign languages instantly.
+
+        <br><br>
+
+        Our goal is to remove language barriers and make communication
+        easier for students, travelers, professionals and businesses.
+
+        <br><br>
+
+        With features like voice translation, vocabulary saving, and translation
+        history, BhashaSetu becomes a powerful tool for learning and communication.
+    </div>
+</section>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BhashaSetu</h3>
+                <p>Your own translator for India's 22 languages</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#translator">Translate</a>
+                <a href="#features">Features</a>
+                <a href="#languages">Languages</a>
+            </div>
+            <div class="footer-section">
+                <h3>Account</h3>
+                <a href="/auth/login">Login</a>
+                <a href="/auth/register">Register</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <a href="mailto:support@bhashasetu.in">support@bhashasetu.in</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 BhashaSetu. All rights reserved. India's own language translator</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Language names mapping for display
+        const languageNames = {
+            'auto': 'Auto Detect',
+            'hi': 'Hindi', 'bn': 'Bengali', 'te': 'Telugu', 'mr': 'Marathi',
+            'ta': 'Tamil', 'ur': 'Urdu', 'gu': 'Gujarati', 'kn': 'Kannada',
+            'ml': 'Malayalam', 'or': 'Odia', 'pa': 'Punjabi', 'as': 'Assamese',
+            'en': 'English', 'es': 'Spanish', 'fr': 'French', 'de': 'German',
+            'ja': 'Japanese', 'zh': 'Chinese', 'ar': 'Arabic', 'ru': 'Russian',
+            'pt': 'Portuguese', 'it': 'Italian'
+        };
+
+        // Comprehensive fallback translations
+        const fallbackTranslations = {
+            'hello': {
+                'hi': 'नमस्ते', 'bn': 'হ্যালো', 'te': 'హలో', 'mr': 'नमस्कार',
+                'ta': 'வணக்கம்', 'gu': 'નમસ્તે', 'kn': 'ನಮಸ್ಕಾರ', 'ml': 'നമസ്കാരം',
+                'or': 'ନମସ୍କାର', 'pa': 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ', 'as': 'নমস্কাৰ', 'ur': 'ہیلو',
+                'en': 'Hello', 'es': 'Hola', 'fr': 'Bonjour', 'de': 'Hallo',
+                'ja': 'こんにちは', 'zh': '你好', 'ar': 'مرحبا', 'ru': 'Привет',
+                'pt': 'Olá', 'it': 'Ciao'
+            },
+            'how are you': {
+                'hi': 'आप कैसे हैं', 'bn': 'আপনি কেমন আছেন', 'te': 'మీరు ఎలా ఉన్నారు',
+                'mr': 'तू कसा आहेस', 'ta': 'நீங்கள் எப்படி இருக்கிறீர்கள்', 'gu': 'તમે કેમ છો',
+                'kn': 'ನೀವು ಹೇಗಿದ್ದೀರಿ', 'ml': 'സുഖമാണോ', 'or': 'କେମିତି ଅଛନ୍ତି',
+                'pa': 'ਤੁਸੀਂ ਕਿਵੇਂ ਹੋ', 'as': 'আপোনি কেনে আছেন', 'ur': 'آپ کیسے ہیں',
+                'en': 'How are you', 'es': '¿Cómo estás', 'fr': 'Comment allez-vous',
+                'de': 'Wie geht es dir', 'ja': 'お元気ですか', 'zh': '你好吗',
+                'ar': 'كيف حالك', 'ru': 'Как дела', 'pt': 'Como você está',
+                'it': 'Come stai'
+            },
+            'good morning': {
+                'hi': 'शुभ प्रभात', 'bn': 'শুভ সকাল', 'te': 'శుభోదయం',
+                'mr': 'शुभ प्रभात', 'ta': 'காலை வணக்கம்', 'gu': 'સુપ્રભાત',
+                'kn': 'ಶುಭೋದಯ', 'ml': 'ശുഭോദയം', 'or': 'ସୁପ୍ରଭାତ',
+                'pa': 'ਸ਼ੁਭ ਸਵੇਰ', 'as': 'সুপ্ৰভাত', 'ur': 'صبح بخیر',
+                'en': 'Good morning', 'es': 'Buenos días', 'fr': 'Bonjour',
+                'de': 'Guten Morgen', 'ja': 'おはようございます', 'zh': '早上好',
+                'ar': 'صباح الخير', 'ru': 'Доброе утро', 'pt': 'Bom dia',
+                'it': 'Buongiorno'
+            },
+            'thank you': {
+                'hi': 'धन्यवाद', 'bn': 'ধন্যবাদ', 'te': 'ధన్యవాదాలు',
+                'mr': 'धन्यवाद', 'ta': 'நன்றி', 'gu': 'આભાર',
+                'kn': 'ಧನ್ಯವಾದಗಳು', 'ml': 'നന്ദി', 'or': 'ଧନ୍ୟବାଦ',
+                'pa': 'ਧੰਨਵਾਦ', 'as': 'ধন্যবাদ', 'ur': 'شکریہ',
+                'en': 'Thank you', 'es': 'Gracias', 'fr': 'Merci',
+                'de': 'Danke', 'ja': 'ありがとう', 'zh': '谢谢',
+                'ar': 'شكرا', 'ru': 'Спасибо', 'pt': 'Obrigado',
+                'it': 'Grazie'
+            },
+            'welcome': {
+                'hi': 'स्वागत है', 'bn': 'স্বাগতম', 'te': 'స్వాగతం',
+                'mr': 'स्वागत आहे', 'ta': 'வரவேற்கிறோம்', 'gu': 'સ્વાગત છે',
+                'kn': 'ಸ್ವಾಗತ', 'ml': 'സ്വാഗതം', 'or': 'ସ୍ଵାଗତ',
+                'pa': 'ਜੀ ਆਇਆਂ ਨੂੰ', 'as': 'স্বাগতম', 'ur': 'خوش آمدید',
+                'en': 'Welcome', 'es': 'Bienvenido', 'fr': 'Bienvenue',
+                'de': 'Willkommen', 'ja': 'ようこそ', 'zh': '欢迎',
+                'ar': 'أهلا بك', 'ru': 'Добро пожаловать', 'pt': 'Bem-vindo',
+                'it': 'Benvenuto'
+            }
+        };
+
+        // Create floating particles
+        function createParticles() {
+            const bg = document.getElementById('animatedBg');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'floating-particle';
+                particle.style.width = Math.random() * 100 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.background = i % 2 === 0 ? 'var(--saffron)' : 'var(--green)';
+                bg.appendChild(particle);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            updateCharCount();
+            updateIndicators();
+
+            document.getElementById('translateBtn').addEventListener('click', translateText);
+            document.getElementById('swapBtn').addEventListener('click', swapLanguages);
+            document.getElementById('voiceBtn').addEventListener('click', toggleVoiceInput);
+            document.getElementById('inputText').addEventListener('input', updateCharCount);
+            document.getElementById('sourceLang').addEventListener('change', updateIndicators);
+            document.getElementById('targetLang').addEventListener('change', updateIndicators);
+
+            window.addEventListener('scroll', function() {
+                const btn = document.getElementById('backToTop');
+                btn.classList.toggle('show', window.scrollY > 300);
+            });
+
+            console.log('BhashaSetu initialized');
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateCharCount() {
+            const input = document.getElementById('inputText');
+            document.getElementById('charCount').textContent = input.value.length + '/500';
+        }
+
+        function updateIndicators() {
+            const source = document.getElementById('sourceLang').value;
+            const target = document.getElementById('targetLang').value;
+            document.getElementById('sourceIndicator').textContent = languageNames[source] || source;
+            document.getElementById('targetIndicator').textContent = languageNames[target] || target;
+        }
+
+        function swapLanguages() {
+            const source = document.getElementById('sourceLang');
+            const target = document.getElementById('targetLang');
+            
+            if (source.value === 'auto') {
+                showMessage('Cannot swap with Auto Detect', 'error');
+                return;
+            }
+            
+            const temp = source.value;
+            source.value = target.value;
+            target.value = temp;
+            
+            const inputText = document.getElementById('inputText');
+            const outputText = document.getElementById('outputText');
+            const tempText = inputText.value;
+            inputText.value = outputText.value;
+            outputText.value = tempText;
+            
+            updateIndicators();
+            showMessage('Languages swapped!', 'success');
+        }
+
+        function setLanguage(code) {
+            document.getElementById('targetLang').value = code;
+            updateIndicators();
+            showMessage(`Language set to ${languageNames[code]}`, 'success');
+        }
+
+        function copyTranslation() {
+            const output = document.getElementById('outputText');
+            if (output.value) {
+                navigator.clipboard.writeText(output.value).then(() => {
+                    showMessage('Copied to clipboard!', 'success');
+                }).catch(() => {
+                    showMessage('Failed to copy', 'error');
+                });
+            }
+        }
+
+        // Save current translation to vocabulary
+        function saveToVocabulary() {
+            const translatedText = document.getElementById('outputText').value;
+            const originalText = document.getElementById('inputText').value;
+            const sourceLang = document.getElementById('sourceLang').value;
+            const targetLang = document.getElementById('targetLang').value;
+            
+            if (!translatedText || translatedText.startsWith('[') || !originalText) {
+                showMessage('Please translate something first', 'error');
+                return;
+            }
+            
+            fetch('/api/vocabulary/add?' + new URLSearchParams({
+                word: originalText,
+                translation: translatedText,
+                sourceLanguage: sourceLang,
+                targetLanguage: targetLang
+            }), {
+                method: 'POST',
+                credentials: 'include'
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showMessage('✓ Word saved to vocabulary!', 'success');
+                } else if (data.error === 'Please login first') {
+                    showMessage('Please login to save words to vocabulary', 'info');
+                    setTimeout(() => {
+                        window.location.href = '/auth/login';
+                    }, 2000);
+                } else {
+                    showMessage('Word already exists in your vocabulary!', 'error');
+                }
+            })
+            .catch(error => {
+                showMessage('Error saving to vocabulary', 'error');
+            });
+        }
+
+        // WORKING VOICE OUTPUT FOR ALL 22 INDIAN LANGUAGES
+        function speakTranslation() {
+            const outputText = document.getElementById('outputText').value;
+            const targetLang = document.getElementById('targetLang').value;
+            const voiceBtn = document.getElementById('voiceOutputBtn');
+            
+            if (!outputText) {
+                showMessage('No translation to speak', 'error');
+                return;
+            }
+
+            // Cancel any ongoing speech
+            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+                window.speechSynthesis.cancel();
+            }
+
+            // Create utterance
+            const utterance = new SpeechSynthesisUtterance();
+            
+            // Language codes for speech synthesis (using available browser voices)
+            const speechLangMap = {
+                'hi': 'hi-IN', 'bn': 'bn-IN', 'te': 'te-IN', 'mr': 'mr-IN',
+                'ta': 'ta-IN', 'ur': 'ur-IN', 'gu': 'gu-IN', 'kn': 'kn-IN',
+                'ml': 'ml-IN', 'or': 'or-IN', 'pa': 'pa-IN', 'as': 'as-IN',
+                'en': 'en-US', 'es': 'es-ES', 'fr': 'fr-FR', 'de': 'de-DE',
+                'ja': 'ja-JP', 'zh': 'zh-CN', 'ar': 'ar-SA', 'ru': 'ru-RU',
+                'pt': 'pt-PT', 'it': 'it-IT'
+            };
+            
+            // Set the text and language
+            utterance.text = outputText;
+            utterance.lang = speechLangMap[targetLang] || 'en-US';
+            utterance.volume = 1;
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            
+            // Visual feedback
+            voiceBtn.classList.add('speaking');
+            
+            // Find and set the best available voice
+            function findBestVoice() {
+                const voices = window.speechSynthesis.getVoices();
+                if (voices.length === 0) return null;
+                
+                // Try exact match first
+                let selectedVoice = voices.find(v => v.lang === utterance.lang);
+                
+                // Try language prefix match
+                if (!selectedVoice) {
+                    const langPrefix = utterance.lang.split('-')[0];
+                    selectedVoice = voices.find(v => v.lang.startsWith(langPrefix));
+                }
+                
+                // For Indian languages, try any Indian voice
+                if (!selectedVoice && utterance.lang.includes('IN')) {
+                    selectedVoice = voices.find(v => v.lang.includes('IN'));
+                }
+                
+                return selectedVoice;
+            }
+            
+            // Set voice and speak
+            function setVoiceAndSpeak() {
+                const bestVoice = findBestVoice();
+                if (bestVoice) {
+                    utterance.voice = bestVoice;
+                    console.log('Using voice:', bestVoice.name, bestVoice.lang);
+                }
+                
+                // Speak
+                window.speechSynthesis.speak(utterance);
+                showMessage('🔊 Speaking...', 'info');
+            }
+            
+            // Handle Chrome's async voice loading
+            if (window.speechSynthesis.onvoiceschanged !== undefined) {
+                window.speechSynthesis.onvoiceschanged = () => {
+                    setVoiceAndSpeak();
+                };
+            }
+            
+            // If voices are already loaded
+            if (window.speechSynthesis.getVoices().length > 0) {
+                setVoiceAndSpeak();
+            } else {
+                setTimeout(setVoiceAndSpeak, 100);
+            }
+            
+            // Event handlers
+            utterance.onstart = () => {
+                console.log('Speaking started');
+            };
+            
+            utterance.onend = () => {
+                voiceBtn.classList.remove('speaking');
+                showMessage('✅ Speaking completed', 'success');
+            };
+            
+            utterance.onerror = (event) => {
+                console.error('Speech error:', event);
+                voiceBtn.classList.remove('speaking');
+                showMessage('⚠️ Speech error: ' + event.error, 'error');
+            };
+        }
+
+        // Voice Input
+        function toggleVoiceInput() {
+            const voiceBtn = document.getElementById('voiceBtn');
+            
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                showMessage('Voice input not supported in your browser. Try Chrome or Edge.', 'error');
+                return;
+            }
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            
+            const sourceLang = document.getElementById('sourceLang').value;
+            // Map language codes for speech recognition
+            const recognitionLangMap = {
+                'hi': 'hi-IN', 'bn': 'bn-IN', 'te': 'te-IN', 'mr': 'mr-IN',
+                'ta': 'ta-IN', 'ur': 'ur-IN', 'gu': 'gu-IN', 'kn': 'kn-IN',
+                'ml': 'ml-IN', 'or': 'or-IN', 'pa': 'pa-IN', 'as': 'as-IN',
+                'en': 'en-US', 'es': 'es-ES', 'fr': 'fr-FR', 'de': 'de-DE'
+            };
+            recognition.lang = recognitionLangMap[sourceLang] || (sourceLang === 'auto' ? 'en-US' : 'en-US');
+
+            voiceBtn.classList.add('listening');
+            voiceBtn.innerHTML = '<i class="fas fa-microphone"></i> Listening...';
+            
+            recognition.start();
+
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                document.getElementById('inputText').value = transcript;
+                updateCharCount();
+                voiceBtn.classList.remove('listening');
+                voiceBtn.innerHTML = '<i class="fas fa-microphone"></i> Start Voice Input';
+                setTimeout(translateText, 500);
+            };
+
+            recognition.onerror = function(event) {
+                voiceBtn.classList.remove('listening');
+                voiceBtn.innerHTML = '<i class="fas fa-microphone"></i> Start Voice Input';
+                showMessage('Voice error: ' + event.error, 'error');
+            };
+
+            recognition.onend = function() {
+                voiceBtn.classList.remove('listening');
+                voiceBtn.innerHTML = '<i class="fas fa-microphone"></i> Start Voice Input';
+            };
+        }
+
+        // Translation Function
+        // Translation Function
+async function translateText() {
+    const inputText = document.getElementById('inputText').value.trim();
+    const sourceLang = document.getElementById('sourceLang').value;
+    const targetLang = document.getElementById('targetLang').value;
+
+    if (!inputText) {
+        showMessage('Please enter some text', 'error');
+        return;
+    }
+
+    document.getElementById('loader').style.display = 'block';
+    document.getElementById('translateBtn').disabled = true;
+
+    try {
+        let translatedText = null;
+        let detectedLang = null;
+
+        // Try MyMemory API first
+        try {
+            let url;
+            if (sourceLang === 'auto') {
+                url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(inputText)}&langpair=en|${targetLang}`;
+            } else {
+                url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(inputText)}&langpair=${sourceLang}|${targetLang}`;
+            }
+            
+            const response = await fetch(url);
+            const data = await response.json();
+            
+            if (data.responseData && data.responseData.translatedText) {
+                translatedText = data.responseData.translatedText;
+                if (data.responseData.detectedLanguage) {
+                    detectedLang = data.responseData.detectedLanguage;
+                }
+            }
+        } catch (apiError) {
+            console.log('API error, trying fallback:', apiError);
+        }
+
+        // If API fails, use fallback
+        if (!translatedText) {
+            const lowerText = inputText.toLowerCase().trim();
+            
+            if (fallbackTranslations[lowerText] && fallbackTranslations[lowerText][targetLang]) {
+                translatedText = fallbackTranslations[lowerText][targetLang];
+            } else {
+                for (let key in fallbackTranslations) {
+                    if (lowerText.includes(key)) {
+                        translatedText = fallbackTranslations[key][targetLang];
+                        break;
+                    }
+                }
+            }
+            
+            if (!translatedText) {
+                translatedText = `[${inputText}]`;
+            }
+        }
+
+        // Show translation in output
+        document.getElementById('outputText').value = translatedText;
+        
+        if (detectedLang && sourceLang === 'auto') {
+            showMessage(`Detected: ${languageNames[detectedLang] || detectedLang} → Translation ready!`, 'success');
+        } else {
+            showMessage('Translation successful!', 'success');
+        }
+
+        // ✅ SEND TRANSLATION TO BACKEND TO SAVE HISTORY
+        try {
+            await fetch("/api/translate", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: `text=${encodeURIComponent(inputText)}&sourceLang=${sourceLang}&targetLang=${targetLang}`
+            });
+        } catch (saveError) {
+            console.error("Failed to save translation history:", saveError);
+        }
+
+    } catch (error) {
+        console.error('Translation error:', error);
+        showMessage('Translation failed. Please try again.', 'error');
+    } finally {
+        document.getElementById('loader').style.display = 'none';
+        document.getElementById('translateBtn').disabled = false;
+    }
+}
+        function showMessage(msg, type) {
+            const errorDiv = document.getElementById('errorMessage');
+            const successDiv = document.getElementById('successMessage');
+            const infoDiv = document.getElementById('infoMessage');
+
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+            infoDiv.style.display = 'none';
+
+            if (type === 'error') {
+                errorDiv.textContent = '❌ ' + msg;
+                errorDiv.style.display = 'block';
+                setTimeout(() => errorDiv.style.display = 'none', 3000);
+            } else if (type === 'success') {
+                successDiv.textContent = '✅ ' + msg;
+                successDiv.style.display = 'block';
+                setTimeout(() => successDiv.style.display = 'none', 3000);
+            } else {
+                infoDiv.textContent = 'ℹ️ ' + msg;
+                infoDiv.style.display = 'block';
+                setTimeout(() => infoDiv.style.display = 'none', 3000);
+            }
+        }
+    </script>
+</body>
+</html>
